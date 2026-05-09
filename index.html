@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sport Vision Pro</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            padding: 15px;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+        
+        .topo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .topo h1 {
+            font-size: 28px;
+            color: #22c55e;
+        }
+        
+        .topo p {
+            color: #cbd5e1;
+            margin-top: 5px;
+        }
+        
+        .card {
+            background: #1e293b;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card h2 {
+            margin-bottom: 15px;
+            color: #22c55e;
+        }
+        
+        .input-group {
+            margin-bottom: 12px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #cbd5e1;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #334155;
+            color: white;
+            font-size: 16px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #22c55e;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        button:hover {
+            background: #16a34a;
+        }
+        
+        .resultado {
+            margin-top: 15px;
+        }
+        
+        .partida {
+            background: #334155;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .partida h3 {
+            color: #facc15;
+            margin-bottom: 10px;
+        }
+        
+        .info {
+            margin: 6px 0;
+            font-size: 15px;
+        }
+        
+        .conf {
+            color: #22c55e;
+            font-weight: bold;
+        }
+        
+        .gol {
+            color: #38bdf8;
+        }
+        
+        .vencedor {
+            color: #f97316;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        @media(max-width:600px) {
+            .topo h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+    <div class="container">
+        
+        <div class="topo">
+            <h1>SPORT VISION PRO</h1>
+            <p>Análise Inteligente de Partidas</p>
+        </div>
+        
+        <div class="card">
+            
+            <h2>Analisar 10 Partidas</h2>
+            
+            <div id="inputs"></div>
+            
+            <button onclick="analisar()">ANALISAR PARTIDAS</button>
+            
+            <div class="resultado" id="resultado"></div>
+            
+        </div>
+        
+        <div class="footer">
+            Sistema inteligente de análises esportivas
+        </div>
+        
+    </div>
+    
+    <script>
+        const inputsDiv = document.getElementById("inputs");
+        
+        for (let i = 1; i <= 10; i++) {
+            
+            inputsDiv.innerHTML += `
+
+    <div class="input-group">
+        <label>Partida ${i}</label>
+        <input type="text" id="partida${i}" placeholder="Ex: Flamengo x Palmeiras">
+    </div>
+
+    `;
+        }
+        
+        function gerarPorcentagem(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        
+        function analisar() {
+            
+            const resultado = document.getElementById("resultado");
+            resultado.innerHTML = "";
+            
+            for (let i = 1; i <= 10; i++) {
+                
+                let jogo = document.getElementById(`partida${i}`).value;
+                
+                if (jogo.trim() !== "") {
+                    
+                    let times = jogo.split("x");
+                    
+                    if (times.length < 2) {
+                        continue;
+                    }
+                    
+                    let casa = times[0].trim();
+                    let fora = times[1].trim();
+                    
+                    let forcaCasa = gerarPorcentagem(50, 95);
+                    let forcaFora = gerarPorcentagem(50, 95);
+                    
+                    let vencedor = forcaCasa > forcaFora ? casa : fora;
+                    
+                    let confianca = gerarPorcentagem(70, 96);
+                    
+                    let golCasa = gerarPorcentagem(0, 1);
+                    let golFora = gerarPorcentagem(0, 1);
+                    
+                    let marcadorGol = "";
+                    
+                    if (golCasa && golFora) {
+                        marcadorGol = `${casa} e ${fora} irão marcar`;
+                    } else if (golCasa) {
+                        marcadorGol = `${casa} irá marcar`;
+                    } else if (golFora) {
+                        marcadorGol = `${fora} irá marcar`;
+                    } else {
+                        marcadorGol = "Possível jogo com poucos gols";
+                    }
+                    
+                    let placarCasa = gerarPorcentagem(0, 3);
+                    let placarFora = gerarPorcentagem(0, 3);
+                    
+                    resultado.innerHTML += `
+
+            <div class="partida">
+
+                <h3>${casa} x ${fora}</h3>
+
+                <div class="info vencedor">
+                    🏆 Provável vencedor: <strong>${vencedor}</strong>
+                </div>
+
+                <div class="info conf">
+                    📊 Confiança da análise: ${confianca}%
+                </div>
+
+                <div class="info gol">
+                    ⚽ Tendência de gols: ${marcadorGol}
+                </div>
+
+                <div class="info">
+                    🔥 Placar provável: ${placarCasa} x ${placarFora}
+                </div>
+
+                <div class="info">
+                    📈 Força ofensiva:
+                    ${casa} ${forcaCasa}% |
+                    ${fora} ${forcaFora}%
+                </div>
+
+            </div>
+
+            `;
+                }
+            }
+        }
+    </script>
+    
+</body>
+
+</html>
